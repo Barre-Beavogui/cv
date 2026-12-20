@@ -110,7 +110,7 @@ export default function App() {
               </div>
               <article className="next-step" aria-labelledby="next-step-title">
                 <div className="next-step-top"><span className="status-badge">Stage confirmé · À venir</span><p>Mars 2027</p></div>
-                <div className="next-step-heading"><h2 id="next-step-title">Chef de projet</h2><img src={assets.schneider} alt="Schneider Electric" /></div>
+                <div className="next-step-heading"><h2 id="next-step-title">Project Manager</h2><img src={assets.schneider} alt="Schneider Electric" /></div>
                 <p>De retour chez Schneider Electric pour mon stage de fin d’études, dans la continuité de mon expérience de 2026.</p>
               </article>
             </div>
