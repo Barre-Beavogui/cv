@@ -42,11 +42,40 @@ const sinePath = () => new Path2D('M-24 0 C-18 -18 -8 -18 0 0 C8 18 18 18 24 0')
 const mastPath = () => new Path2D('M-1.5 -8 L1.5 -8 L3 24 L-3 24 Z');
 const bladePath = () => new Path2D('M0 0 C4 -5 3 -14 0 -20 C-2 -14 -2 -5 0 0 Z');
 
+// Symboles au trait : moteur, réseau, stockage, solaire et composants de schéma.
+const LINES = {
+  motor: 'M20 0 A20 20 0 1 1 -20 0 A20 20 0 1 1 20 0 M-8 8 L-8 -8 L0 2 L8 -8 L8 8',
+  pylon: 'M-12 24 L-3 -22 L3 -22 L12 24 M-18 -10 L18 -10 M-15 0 L15 0 M-9 10 L9 24 M9 10 L-9 24 M-9 10 L9 10',
+  battery: 'M-22 -11 L18 -11 L18 11 L-22 11 Z M23 -4 L23 4 M-13 -4 L-13 4 M-3 -4 L-3 4 M7 -4 L7 4',
+  solar: 'M-15 -13 L15 -13 L22 11 L-22 11 Z M-18.5 -1 L18.5 -1 M-5 -13 L-7 11 M5 -13 L7 11 M0 11 L0 21 M-8 21 L8 21',
+  resistor: 'M-28 0 L-18 0 L-15 -9 L-9 9 L-3 -9 L3 9 L9 -9 L15 9 L18 0 L28 0',
+  capacitor: 'M-24 0 L-5 0 M-5 -15 L-5 15 M5 -15 L5 15 M5 0 L24 0',
+  inductor: 'M-28 4 L-20 4 A5 7 0 0 1 -10 4 A5 7 0 0 1 0 4 A5 7 0 0 1 10 4 A5 7 0 0 1 20 4 L28 4',
+  diode: 'M-26 0 L-10 0 M-10 -13 L-10 13 L10 0 Z M10 -13 L10 13 M10 0 L26 0',
+};
+
+function letter(context, text) {
+  context.font = "700 36px Sora, sans-serif";
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.lineJoin = 'round';
+  context.strokeStyle = '#102b30';
+  context.lineWidth = 5;
+  context.strokeText(text, 0, 0);
+  context.fillStyle = '#c5ef78';
+  context.fillText(text, 0, 0);
+}
+
 function makeSymbols() {
   const bolt = boltPath();
   const sine = sinePath();
   const mast = mastPath();
   const blade = bladePath();
+  const line = name => {
+    const path = new Path2D(LINES[name]);
+    return context => outline(context, path, false);
+  };
+  const text = value => context => letter(context, value);
   return [
     context => outline(context, bolt, true),
     context => outline(context, sine, false),
@@ -59,6 +88,18 @@ function makeSymbols() {
         context.rotate((Math.PI * 2) / 3);
       }
     },
+    line('motor'),
+    text('Ω'),
+    line('pylon'),
+    line('resistor'),
+    line('battery'),
+    text('V'),
+    line('solar'),
+    line('capacitor'),
+    text('A'),
+    line('inductor'),
+    text('φ'),
+    line('diode'),
   ];
 }
 
@@ -73,7 +114,7 @@ export default function Snow({ active }) {
     const symbols = makeSymbols();
     const snowing = isWinter();
     let clock = SYMBOL_INTERVAL - 2; // premier symbole après 2 secondes
-    let turn = -1;
+    let turn = Math.floor(Math.random() * symbols.length); // départ au hasard, puis dans l'ordre
     let lane = 0.5;
     let width = 0;
     let height = 0;
@@ -130,7 +171,7 @@ export default function Snow({ active }) {
         turn = (turn + 1) % symbols.length;
         lane = 0.12 + Math.random() * 0.76;
       }
-      if (turn >= 0 && clock < SYMBOL_DURATION) {
+      if (clock < SYMBOL_DURATION) {
         context.save();
         context.globalAlpha = 0.9;
         context.translate(
