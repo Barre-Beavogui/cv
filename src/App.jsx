@@ -122,7 +122,7 @@ export default function App() {
         </section>
 
         <section className="keywords-section" aria-label="Domaines et mots-clés">
-          <div className="keywords-heading page-width"><p className="eyebrow">Ce qui m’anime</p><button type="button" className="motion-toggle" aria-pressed={paused} aria-label="Mettre les animations en pause" onClick={() => setPaused(value => !value)}><span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span> {paused ? 'Reprendre les animations' : 'Mettre en pause'}</button></div>
+          <div className="keywords-heading page-width"><p className="eyebrow">Ce qui m’anime</p></div>
           <div className="marquee"><div className="marquee-track">{[0, 1].map(copy => <div className="marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{keywords.map(word => <span className="keyword" key={word}>{word}<span className="keyword-star" aria-hidden="true">✳</span></span>)}</div>)}</div></div>
         </section>
 

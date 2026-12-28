@@ -102,8 +102,6 @@ p { line-height: 1.8; }
 .keywords-section { padding-top: 36px; }
 .keywords-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
 .keywords-heading .eyebrow { color: var(--muted); font-size: 11px; }
-.motion-toggle { min-height: 36px; background: none; border: 1px solid #b9c5b7; border-radius: 3px; padding: 7px 10px; color: var(--muted); font-size: 11px; font-weight: 700; }
-.motion-toggle:hover { color: var(--ink); background: #e5eddd; }
 .marquee { overflow: hidden; width: 100%; padding-block: 22px 25px; background: var(--lime); }
 .marquee-track { display: flex; width: max-content; animation: keywords-scroll 34s linear infinite; }
 .marquee-group { display: flex; align-items: center; flex-shrink: 0; gap: 28px; padding-right: 28px; }
@@ -312,7 +310,6 @@ p { line-height: 1.8; }
   .keywords-section { padding-top: 26px; }
   .keywords-heading { margin-bottom: 14px; gap: 8px; }
   .keywords-heading .eyebrow { font-size: 10px; letter-spacing: 0.1em; }
-  .motion-toggle { font-size: 10px; padding-inline: 7px; flex-shrink: 0; }
   .marquee { padding-block: 20px; }
   .marquee-group { gap: 22px; padding-right: 22px; }
   .keyword { font-size: 28px; }
@@ -445,15 +442,15 @@ p { line-height: 1.8; }
 
 /* Lisibilité et zones tactiles, sur tous les écrans. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.brand-text small, .eyebrow, .hero-eyebrow, .section-heading .eyebrow, .keywords-heading .eyebrow, .contact-inner .eyebrow, .hero-focus, .scroll-link, .location-label, .next-step-top p, .status-badge, .section-label, .section-number, .expertise-number, .period, .project-top .period, .experience-kind, .organization, .meta, .chip, .motion-toggle, .footer p, .back-top { font-size: 12px; }
+.brand-text small, .eyebrow, .hero-eyebrow, .section-heading .eyebrow, .keywords-heading .eyebrow, .contact-inner .eyebrow, .hero-focus, .scroll-link, .location-label, .next-step-top p, .status-badge, .section-label, .section-number, .expertise-number, .period, .project-top .period, .experience-kind, .organization, .meta, .chip, .footer p, .back-top { font-size: 12px; }
 .portrait-caption { font-size: 11px; }
 .source-link, .stat-item span, .contact-details p { font-size: 13px; }
 .phone-link { font-size: 16px; }
 .eyebrow, .section-label { letter-spacing: 0.12em; }
 .hero-description, .profile-story p, .section-text, .expertise-item p, .experience-summary, .bullet-list, .experience-value, .body-copy, .project-card .bullet-list, .project-value, .contact-inner .section-text { font-size: 15px; line-height: 1.7; }
 .meta { line-height: 1.6; }
-.nav-links a, .scroll-link, .motion-toggle, .source-link, .email-link, .phone-link, .back-top { min-height: 44px; display: inline-flex; align-items: center; }
-.motion-toggle, .nav-links a, .back-top { gap: 6px; }
+.nav-links a, .scroll-link, .source-link, .email-link, .phone-link, .back-top { min-height: 44px; display: inline-flex; align-items: center; }
+.nav-links a, .back-top { gap: 6px; }
 .contact-details { gap: 4px; }
 .contact-details p + p { margin-top: 8px; }
 
