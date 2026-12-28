@@ -153,7 +153,7 @@ export default function App() {
 
         <section className="section page-width" id="projets">
           <SectionHeading number="04" eyebrow="Projets & engagements" title="Apprendre aussi en construisant ensemble." text="L’électronique, la sobriété énergétique et la vie associative donnent une dimension concrète et collective à mon parcours." />
-          <div className="project-grid">{projects.map(item => <article className="project-card" key={item.title}><div className="project-top"><img className="project-logo" src={item.logo} alt={item.title} loading="lazy" /><p className="period">{item.period}</p></div><h3>{item.title}</h3><p className="meta">{item.org} · {item.location}</p><ul className="bullet-list">{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul><p className="project-value">{item.value}</p><Chips items={item.tags} /><SourceLink source={item.source} /></article>)}</div>
+          <div className="project-grid">{projects.map(item => <article className="project-card" key={item.title}><div className="project-top">{item.logo ? <img className="project-logo" src={item.logo} alt={item.title} loading="lazy" /> : <span className="project-logo project-logo-text">{item.logoText}</span>}<p className="period">{item.period}</p></div><h3>{item.title}</h3><p className="meta">{item.org} · {item.location}</p><ul className="bullet-list">{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul><p className="project-value">{item.value}</p><Chips items={item.tags} /><SourceLink source={item.source} /></article>)}</div>
         </section>
 
         <section className="section page-width" aria-label="Distinctions, langues et centres d’intérêt">

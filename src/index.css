@@ -177,6 +177,7 @@ p { line-height: 1.8; }
 .project-card { padding: 28px; border: 1px solid #ccd6c6; border-radius: 3px; background: #f9faf6; }
 .project-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
 .project-logo { width: 111px; height: 50px; background: #fff; object-fit: contain; padding: 8px; border-radius: 2px; }
+.project-logo-text { display: grid; place-items: center; padding: 4px; color: #425f3e; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; }
 .project-top .period { font-size: 11px; text-align: right; }
 .project-card h3 { font-size: 22px; line-height: 1.4; }
 .project-card .bullet-list { font-size: 11px; }

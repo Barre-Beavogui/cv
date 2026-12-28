@@ -126,6 +126,73 @@ const experiences = [
 
 const projects = [
   {
+    period: '2026 – 2027 · En cours',
+    title: 'Détection de défauts inter-spires d’une MSAP',
+    value: 'Prolonger mon parcours recherche sur les machines synchrones, du modèle de simulation vers le diagnostic.',
+    org: 'Projet de 5e année · Polytech Nantes',
+    location: 'Saint-Nazaire, France',
+    logo: assets.polytech,
+    bullets: [
+      'Projet de groupe sur les courts-circuits inter-spires d’une machine synchrone à aimants permanents alimentée par variateur de vitesse.',
+      'Adaptation à la MSAP d’une méthode de détection publiée pour la machine asynchrone.',
+      'Mise en œuvre et simulations sous MATLAB/Simulink, rédaction de l’analyse fonctionnelle.',
+    ],
+    tags: ['MSAP', 'Diagnostic de défauts', 'MATLAB/Simulink'],
+  },
+  {
+    period: '2026 – 2027',
+    title: 'Micro-réseaux et gestion de l’énergie (EMS)',
+    value: 'Comprendre comment sources, stockage et charges se coordonnent au sein d’un réseau local.',
+    org: 'Projets de 5e année · Polytech Nantes',
+    location: 'Saint-Nazaire, France',
+    logo: assets.polytech,
+    bullets: [
+      'Étude en trinôme des architectures et configurations de micro-réseaux : électronique de puissance, sources, stockage et charges.',
+      'Étude du système de gestion de l’énergie (EMS) d’un smart microgrid, dans un projet de groupe sur les réseaux intelligents.',
+    ],
+    tags: ['Micro-réseaux', 'EMS', 'Smart grids', 'Stockage'],
+  },
+  {
+    period: '2026 – 2027',
+    title: 'Dimensionnement d’un système multi-sources',
+    value: 'Confronter le dimensionnement d’un système hybride aux données réelles d’un site insulaire.',
+    org: 'Travaux de 5e année · Polytech Nantes',
+    location: 'Saint-Nazaire, France',
+    logo: assets.polytech,
+    bullets: [
+      'Étude d’un système photovoltaïque, éolien, batterie et diesel à partir des données de l’île d’Ouessant (2011 – 2015).',
+      'Travail sous MATLAB sur le dimensionnement et l’optimisation du nombre d’unités de chaque source.',
+    ],
+    tags: ['Photovoltaïque', 'Éolien', 'Batteries', 'MATLAB'],
+  },
+  {
+    period: '2026 – 2027',
+    title: 'Commande en vitesse d’une machine à courant continu',
+    value: 'Passer de la théorie de la commande à l’essai sur un banc réel.',
+    org: 'Travaux de 5e année · Polytech Nantes',
+    location: 'Saint-Nazaire, France',
+    logo: assets.polytech,
+    bullets: [
+      'Commande en vitesse d’une MCC par la méthode du modèle standard.',
+      'Simulation sous MATLAB/Simulink et travail sur banc de test équipé d’une carte National Instruments.',
+    ],
+    tags: ['Automatique avancée', 'Simulink', 'National Instruments'],
+  },
+  {
+    period: 'Depuis novembre 2026',
+    title: 'Contribution open source à SimpleFOC',
+    value: 'Mettre mes connaissances en commande de moteurs au service d’une bibliothèque partagée.',
+    source: { url: 'https://github.com/simplefoc/Arduino-FOC/pull/599', label: 'Voir la contribution' },
+    org: 'Arduino-FOC',
+    location: 'Projet personnel',
+    logoText: 'SimpleFOC',
+    bullets: [
+      'Travail sur la limitation du vecteur tension dans le repère dq pour la commande vectorielle de moteurs.',
+      'Proposition de code soumise aux mainteneurs du projet (pull request n° 599, en cours de relecture).',
+    ],
+    tags: ['Commande vectorielle', 'C++', 'Arduino', 'Open source'],
+  },
+  {
     period: '2024 – 2025',
     title: 'Projet associatif Polyjoule',
     value: 'Relier l’électronique à un objectif concret : réduire la consommation d’énergie d’un véhicule.',
