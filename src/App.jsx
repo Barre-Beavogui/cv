@@ -66,23 +66,9 @@ export default function App() {
     return () => preference.removeEventListener('change', followPreference);
   }, []);
 
-  // Décourage la copie du texte et des images. Les liens gardent leur menu contextuel.
-  useEffect(() => {
-    const block = event => event.preventDefault();
-    const blockMenu = event => { if (!event.target.closest?.('a')) event.preventDefault(); };
-    const events = ['copy', 'cut', 'dragstart', 'selectstart'];
-    events.forEach(name => document.addEventListener(name, block));
-    document.addEventListener('contextmenu', blockMenu);
-    return () => {
-      events.forEach(name => document.removeEventListener(name, block));
-      document.removeEventListener('contextmenu', blockMenu);
-    };
-  }, []);
-
   return (
     <div className="site-shell" data-motion={paused ? 'paused' : 'running'}>
       <Snow active={!paused} />
-      <div className="watermark" aria-hidden="true" />
       <a href="#main-content" className="skip-link">Aller au contenu</a>
       <header className="site-header">
         <nav className="topbar page-width" aria-label="Navigation principale">
