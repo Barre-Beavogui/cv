@@ -82,6 +82,7 @@ export default function App() {
   return (
     <div className="site-shell" data-motion={paused ? 'paused' : 'running'}>
       <Snow active={!paused} />
+      <div className="watermark" aria-hidden="true" />
       <a href="#main-content" className="skip-link">Aller au contenu</a>
       <header className="site-header">
         <nav className="topbar page-width" aria-label="Navigation principale">

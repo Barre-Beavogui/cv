@@ -440,6 +440,9 @@ p { line-height: 1.8; }
 /* Neige : au-dessus de la page, transparente aux clics. */
 .snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
 
+/* Filigrane : identifie la source d'une capture d'écran, sans gêner la lecture. */
+.watermark { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0.2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='230'%3E%3Cg transform='rotate(-24 170 115)' fill='%23789088' font-family='Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='170' y='110' font-size='17' font-weight='700'%3EBarre Beavogui%3C/text%3E%3Ctext x='170' y='130' font-size='12'%3Ebarre-beavogui.github.io/cv%3C/text%3E%3C/g%3E%3C/svg%3E") center top / 340px 230px; }
+
 /* Texte non sélectionnable, images non déplaçables. */
 body { -webkit-user-select: none; user-select: none; }
 img { -webkit-user-drag: none; -webkit-touch-callout: none; }
@@ -537,7 +540,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   :root, body { background: #fff; }
   .site-shell { overflow: visible; }
   .page-width { width: 100%; }
-  .snow, .site-header, .hero-actions, .hero-focus, .hero-bottom, .keywords-section, .logo-section, .contact-actions, .back-top, .skip-link { display: none !important; }
+  .snow, .watermark, .site-header, .hero-actions, .hero-focus, .hero-bottom, .keywords-section, .logo-section, .contact-actions, .back-top, .skip-link { display: none !important; }
   .hero, .contact-section { background: white; color: #102b30; padding: 0; }
   .hero::before, .energy-lines { display: none; }
   .hero-grid { grid-template-columns: 1.7fr 1fr; gap: 20px; }
