@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 // Décor animé, sans gêner la lecture ni les clics : neige de décembre à février,
 // et toute l'année un symbole électrique toutes les 15 secondes, à tour de rôle.
 const SYMBOL_INTERVAL = 15;
-const SYMBOL_DURATION = 12;
+const SYMBOL_DURATION = 19; // l'ancien s'efface pendant que le suivant apparaît
+const SYMBOL_FADE = 5;
 const isWinter = () => [11, 0, 1].includes(new Date().getMonth());
 
 function makeSprite() {
@@ -115,7 +116,7 @@ export default function Snow({ active }) {
     const snowing = isWinter();
     let clock = SYMBOL_INTERVAL - 2; // premier symbole après 2 secondes
     let turn = Math.floor(Math.random() * symbols.length); // départ au hasard, puis dans l'ordre
-    let lane = 0.5;
+    let passing = [];
     let width = 0;
     let height = 0;
     let flakes = [];
@@ -169,19 +170,23 @@ export default function Snow({ active }) {
       if (clock >= SYMBOL_INTERVAL) {
         clock -= SYMBOL_INTERVAL;
         turn = (turn + 1) % symbols.length;
-        lane = 0.12 + Math.random() * 0.76;
+        passing.push({ paint: symbols[turn], age: 0, lane: 0.12 + Math.random() * 0.76 });
       }
-      if (clock < SYMBOL_DURATION) {
+      passing.forEach(item => { item.age += delta; });
+      passing = passing.filter(item => item.age < SYMBOL_DURATION);
+      passing.forEach(({ paint, age, lane }) => {
+        // Fondu progressif : ni apparition ni disparition brusque.
+        const edge = Math.min(1, age / SYMBOL_FADE, (SYMBOL_DURATION - age) / SYMBOL_FADE);
         context.save();
-        context.globalAlpha = 0.9;
+        context.globalAlpha = 0.85 * edge * edge * (3 - 2 * edge);
         context.translate(
-          lane * width + Math.sin(clock * 0.9) * 14,
-          -40 + (clock / SYMBOL_DURATION) * (height + 80),
+          lane * width + Math.sin(age * 0.7) * 14,
+          height * (0.04 + 0.92 * (age / SYMBOL_DURATION)),
         );
-        context.rotate(Math.sin(clock * 0.9) * 0.12);
-        symbols[turn](context, clock);
+        context.rotate(Math.sin(age * 0.7) * 0.12);
+        paint(context, age);
         context.restore();
-      }
+      });
       frame = requestAnimationFrame(draw);
     };
 
