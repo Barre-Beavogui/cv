@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { assets, profile, stats, expertise, partnerLogos, experiences, projects, education, distinctions, languages, interests } from './data';
+import Snow from './Snow';
 
 const keywords = ['Énergie', 'Réseaux électriques', 'Terrain', 'Recherche', 'Coordination', 'Gestion de projet'];
 
@@ -67,6 +68,7 @@ export default function App() {
 
   return (
     <div className="site-shell" data-motion={paused ? 'paused' : 'running'}>
+      <Snow active={!paused} />
       <a href="#main-content" className="skip-link">Aller au contenu</a>
       <header className="site-header">
         <nav className="topbar page-width" aria-label="Navigation principale">
@@ -78,6 +80,7 @@ export default function App() {
             <a href="#profil">Profil</a>
             <a href="#experience">Expériences</a>
             <a href="#formation">Formation</a>
+            <a href="#projets">Projets</a>
             <a href="#contact">Échangeons <Arrow /></a>
           </div>
         </nav>
